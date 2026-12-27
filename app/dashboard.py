@@ -55,38 +55,154 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------------------------
-# Styling
+# Styling — Minimal Executive Dark Theme (High Contrast)
 # ---------------------------------------------------------------------------
 PLOT_LAYOUT = dict(
     template="plotly_dark",
-    paper_bgcolor="rgba(0,0,0,0)",
-    plot_bgcolor="rgba(15,23,42,0.55)",
-    font=dict(family="Inter, system-ui, sans-serif", color="#E2E8F0"),
-    margin=dict(l=24, r=24, t=48, b=28),
+    paper_bgcolor="#161F30",
+    plot_bgcolor="rgba(11,15,23,0.45)",
+    font=dict(family="Inter, system-ui, sans-serif", color="#E2E8F0", size=12),
+    title=dict(font=dict(color="#F8FAFC", size=15), x=0.02, xanchor="left"),
+    margin=dict(l=24, r=24, t=52, b=30),
+    legend=dict(font=dict(color="#CBD5E1")),
 )
 
 CUSTOM_CSS = """
 <style>
-    .block-container { padding-top: 1.4rem; padding-bottom: 2rem; }
+    /* Eliminate white top Streamlit toolbar strip and enforce obsidian canvas */
+    .stApp { background-color: #0B0F17; color: #F1F5F9; }
+    header[data-testid="stHeader"] {
+        background-color: #0B0F17 !important;
+        border-bottom: 1px solid rgba(148,163,184,0.10);
+    }
+    .block-container { padding-top: 1.5rem; padding-bottom: 2.2rem; max-width: 1420px; }
+
+    /* Sidebar — deep navy, crisp high-contrast labels */
+    div[data-testid="stSidebar"] {
+        background-color: #111827 !important;
+        border-right: 1px solid rgba(148,163,184,0.14);
+    }
+    div[data-testid="stSidebar"] label,
+    div[data-testid="stSidebar"] p,
+    div[data-testid="stSidebar"] span {
+        color: #E2E8F0;
+    }
+    .cl-brand {
+        font-size: 1.28rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        color: #F8FAFC;
+        margin: 0;
+        text-transform: uppercase;
+    }
+    .cl-brand-sub {
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        color: #818CF8;
+        margin: 0.15rem 0 0 0;
+        text-transform: uppercase;
+    }
+
+    /* High-contrast labels for forms & tabs */
+    label[data-testid="stWidgetLabel"] p,
+    button[data-baseweb="tab"] p {
+        color: #CBD5E1 !important;
+        font-weight: 500;
+    }
+    button[data-baseweb="tab"][aria-selected="true"] p {
+        color: #F8FAFC !important;
+        font-weight: 700;
+    }
+
+    /* Subtle executive page header */
     .cs-hero {
-        background: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(16,185,129,0.10));
-        border: 1px solid rgba(99,102,241,0.32);
-        border-radius: 14px;
-        padding: 1.15rem 1.4rem;
+        background: #161F30;
+        border: 1px solid rgba(148,163,184,0.14);
+        border-left: 4px solid #6366F1;
+        border-radius: 12px;
+        padding: 1.05rem 1.35rem;
         margin-bottom: 1.15rem;
     }
-    .cs-hero h1 { margin: 0; font-size: 1.65rem; font-weight: 700; color: #F8FAFC; }
-    .cs-hero p { margin: 0.25rem 0 0 0; color: #CBD5E1; font-size: 0.94rem; }
+    .cs-hero h1 {
+        margin: 0;
+        font-size: 1.55rem;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: #F8FAFC;
+    }
+    .cs-hero p {
+        margin: 0.25rem 0 0 0;
+        color: #94A3B8;
+        font-size: 0.90rem;
+    }
+
+    /* Unified slate-navy KPI cards */
     .cs-kpi {
-        background: #111827;
-        border: 1px solid #1E293B;
-        border-radius: 12px;
-        padding: 0.9rem 1.1rem;
+        background: #161F30;
+        border: 1px solid rgba(148,163,184,0.14);
+        border-radius: 10px;
+        padding: 0.92rem 1.08rem;
         height: 100%;
     }
-    .cs-kpi-label { font-size: 0.78rem; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.04em; }
-    .cs-kpi-val { font-size: 1.55rem; font-weight: 700; color: #F8FAFC; margin-top: 0.15rem; }
-    .cs-kpi-sub { font-size: 0.78rem; color: #94A3B8; margin-top: 0.18rem; }
+    .cs-kpi-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #94A3B8;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .cs-kpi-val {
+        font-size: 1.52rem;
+        font-weight: 700;
+        color: #F8FAFC;
+        margin-top: 0.22rem;
+        line-height: 1.18;
+    }
+    .cs-kpi-sub { font-size: 0.78rem; color: #94A3B8; margin-top: 0.24rem; }
+    .cs-delta-pos {
+        display: inline-block;
+        padding: 0.14rem 0.52rem;
+        border-radius: 999px;
+        font-size: 0.73rem;
+        font-weight: 600;
+        background: rgba(16,185,129,0.16);
+        color: #34D399;
+        border: 1px solid rgba(16,185,129,0.35);
+    }
+    .cs-delta-neg {
+        display: inline-block;
+        padding: 0.14rem 0.52rem;
+        border-radius: 999px;
+        font-size: 0.73rem;
+        font-weight: 600;
+        background: rgba(239,68,68,0.16);
+        color: #FCA5A5;
+        border: 1px solid rgba(239,68,68,0.38);
+    }
+
+    /* Card-framed Plotly charts */
+    div[data-testid="stPlotlyChart"] {
+        background: #161F30;
+        border: 1px solid rgba(148,163,184,0.14);
+        border-radius: 10px;
+        padding: 0.35rem 0.35rem 0.15rem 0.35rem;
+        overflow: hidden;
+    }
+
+    /* Risk status banner & recommendation cards */
+    .cs-banner {
+        border-radius: 10px;
+        padding: 0.72rem 1rem;
+        font-weight: 700;
+        font-size: 0.90rem;
+        letter-spacing: 0.02em;
+        margin: 0.65rem 0 0.9rem 0;
+        text-align: center;
+    }
     .cs-badge {
         display: inline-block;
         padding: 0.18rem 0.6rem;
@@ -96,16 +212,16 @@ CUSTOM_CSS = """
         letter-spacing: 0.02em;
     }
     .cs-card {
-        background: #111827;
-        border: 1px solid #1E293B;
-        border-radius: 12px;
-        padding: 0.95rem 1.1rem;
-        margin-bottom: 0.7rem;
+        background: #161F30;
+        border: 1px solid rgba(148,163,184,0.14);
+        border-radius: 10px;
+        padding: 0.92rem 1.08rem;
+        margin-bottom: 0.68rem;
     }
-    .cs-card h4 { margin: 0 0 0.25rem 0; color: #F8FAFC; font-size: 0.96rem; }
-    .cs-card p { margin: 0; color: #CBD5E1; font-size: 0.85rem; }
-    .cs-muted { color: #94A3B8; font-size: 0.82rem; }
-    div[data-testid="stSidebar"] { border-right: 1px solid #1E293B; }
+    .cs-card h4 { margin: 0 0 0.25rem 0; color: #F8FAFC; font-size: 0.94rem; }
+    .cs-card p { margin: 0; color: #CBD5E1; font-size: 0.84rem; line-height: 1.45; }
+    .cs-muted { color: #94A3B8; font-size: 0.80rem; }
+    hr { border-color: rgba(148,163,184,0.14) !important; margin: 1.1rem 0 !important; }
 </style>
 """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
@@ -118,13 +234,25 @@ def render_hero(title: str, subtitle: str) -> None:
     )
 
 
-def render_kpi(label: str, value: str, sub: str = "", accent: str = "#6366F1") -> None:
+def render_kpi(
+    label: str,
+    value: str,
+    sub: str = "",
+    accent: str = "#6366F1",
+    delta_pill: str | None = None,
+    delta_positive: bool = True,
+) -> None:
+    if delta_pill is not None:
+        cls = "cs-delta-pos" if delta_positive else "cs-delta-neg"
+        footer_html = f'<div class="cs-kpi-sub"><span class="{cls}">{delta_pill}</span></div>'
+    else:
+        footer_html = f'<div class="cs-kpi-sub">{sub}</div>'
     st.markdown(
         f"""
-        <div class="cs-kpi" style="border-top: 3px solid {accent};">
+        <div class="cs-kpi" style="border-top: 2px solid {accent};">
             <div class="cs-kpi-label">{label}</div>
             <div class="cs-kpi-val">{value}</div>
-            <div class="cs-kpi-sub">{sub}</div>
+            {footer_html}
         </div>
         """,
         unsafe_allow_html=True,
@@ -138,8 +266,8 @@ def tier_badge(tier: str) -> str:
 
 def style_fig(fig: go.Figure, height: int = 360) -> go.Figure:
     fig.update_layout(**PLOT_LAYOUT, height=height)
-    fig.update_xaxes(gridcolor="rgba(148,163,184,0.12)")
-    fig.update_yaxes(gridcolor="rgba(148,163,184,0.12)")
+    fig.update_xaxes(gridcolor="rgba(148,163,184,0.10)", tickfont=dict(color="#CBD5E1"), title_font=dict(color="#CBD5E1"))
+    fig.update_yaxes(gridcolor="rgba(148,163,184,0.10)", tickfont=dict(color="#CBD5E1"), title_font=dict(color="#CBD5E1"))
     return fig
 
 
@@ -251,8 +379,13 @@ scored_df, X_full = load_scored_dataset(model, preprocessor)
 # Sidebar Navigation
 # ---------------------------------------------------------------------------
 with st.sidebar:
-    st.markdown("## 📉 ChurnLens")
-    st.caption("Explainable Churn Intelligence")
+    st.markdown(
+        '<div style="padding:0.2rem 0 0.35rem 0;">'
+        '<p class="cl-brand">CHURNLENS</p>'
+        '<p class="cl-brand-sub">Intelligence Platform</p>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
     st.divider()
 
     PAGES = [
@@ -317,33 +450,48 @@ if page == "Overview":
     col_l, col_r = st.columns((1.35, 1))
 
     with col_l:
-        if "churn_binary" in active_df.columns:
-            contract_stats = (
-                active_df.groupby("Contract", as_index=False)
-                .agg(customers=("customerID", "count"), churn_rate=("churn_binary", "mean"), avg_risk=("churn_probability", "mean"))
+        contract_order = ["Month-to-month", "One year", "Two year"]
+        if "Churn" in active_df.columns:
+            cg = (
+                active_df.groupby(["Contract", "Churn"], as_index=False)
+                .size()
+                .rename(columns={"size": "customers"})
             )
-            contract_stats["churn_pct"] = contract_stats["churn_rate"] * 100
+            cg["Status"] = cg["Churn"].map({"No": "Retained", "Yes": "Churned"}).fillna(cg["Churn"])
+            cg["Contract"] = pd.Categorical(cg["Contract"], contract_order, ordered=True)
+            cg = cg.sort_values("Contract")
+            fig_contract = px.bar(
+                cg,
+                x="Contract",
+                y="customers",
+                color="Status",
+                barmode="group",
+                text="customers",
+                color_discrete_map={"Retained": "#10B981", "Churned": "#EF4444"},
+                category_orders={"Contract": contract_order, "Status": ["Retained", "Churned"]},
+                title="Retained vs Churned by Contract Type",
+            )
+            fig_contract.update_traces(textposition="outside")
+            fig_contract.update_layout(yaxis_title="Customers", xaxis_title="", legend_title="")
         else:
             contract_stats = (
                 active_df.groupby("Contract", as_index=False)
                 .agg(customers=("customerID", "count"), avg_risk=("churn_probability", "mean"))
             )
             contract_stats["churn_pct"] = contract_stats["avg_risk"] * 100
-        contract_order = ["Month-to-month", "One year", "Two year"]
-        contract_stats["Contract"] = pd.Categorical(contract_stats["Contract"], contract_order, ordered=True)
-        contract_stats = contract_stats.sort_values("Contract")
-
-        fig_contract = px.bar(
-            contract_stats,
-            x="Contract",
-            y="churn_pct",
-            color="Contract",
-            text=contract_stats.apply(lambda r: f"{r['churn_pct']:.1f}%<br>({int(r['customers']):,})", axis=1),
-            color_discrete_map={"Month-to-month": "#EF4444", "One year": "#F59E0B", "Two year": "#10B981"},
-            title="Churn Rate by Contract Type",
-        )
-        fig_contract.update_traces(textposition="outside")
-        fig_contract.update_layout(showlegend=False, yaxis_title="Churn Rate (%)", xaxis_title="", yaxis_range=[0, max(55, contract_stats["churn_pct"].max() * 1.25)])
+            contract_stats["Contract"] = pd.Categorical(contract_stats["Contract"], contract_order, ordered=True)
+            contract_stats = contract_stats.sort_values("Contract")
+            fig_contract = px.bar(
+                contract_stats,
+                x="Contract",
+                y="churn_pct",
+                color="Contract",
+                text=contract_stats["churn_pct"].map(lambda v: f"{v:.1f}%"),
+                color_discrete_map={"Month-to-month": "#EF4444", "One year": "#F59E0B", "Two year": "#10B981"},
+                title="Churn Risk by Contract Type",
+            )
+            fig_contract.update_traces(textposition="outside")
+            fig_contract.update_layout(showlegend=False, yaxis_title="Avg Churn Prob (%)", xaxis_title="")
         st.plotly_chart(style_fig(fig_contract, 360), width="stretch")
 
     with col_r:
@@ -735,6 +883,19 @@ elif page == "Model Performance":
         fig_gs.update_layout(coloraxis_showscale=False, xaxis_title="Mean |SHAP Value| (Log-Odds)", yaxis_title="")
         st.plotly_chart(style_fig(fig_gs, 360), width="stretch")
 
+    st.markdown("#### Model Architecture")
+    arch_c1, arch_c2, arch_c3, arch_c4, arch_c5 = st.columns(5)
+    with arch_c1:
+        render_kpi("Base Learners", "XGB + LGB", "Gradient boosted trees", "#6366F1")
+    with arch_c2:
+        render_kpi("Meta-Learner", "LogReg", f"XGB {metrics['meta_learner_weights']['xgb']:.2f} / LGB {metrics['meta_learner_weights']['lgb']:.2f}", "#818CF8")
+    with arch_c3:
+        render_kpi("Optimization", "Optuna TPE", f"{metrics['optuna_trials_per_model']} trials / model", "#10B981")
+    with arch_c4:
+        render_kpi("Resampling", "SMOTE", f"{metrics['n_train']:,} → {metrics['n_train_smote']:,} rows", "#F59E0B")
+    with arch_c5:
+        render_kpi("Explainability", "SHAP Tree", "Meta-weighted exact", "#38BDF8")
+
     with st.expander("View Optuna Best Hyperparameters & Training Metadata"):
         col_p1, col_p2 = st.columns(2)
         with col_p1:
@@ -1051,6 +1212,17 @@ elif page == "What-if Simulator":
         )
         st.plotly_chart(style_fig(fig_gauge, 270), width="stretch")
 
+        banner_cfg = {
+            "High": ("#EF4444", "HIGH RISK — Immediate Retention Action Required"),
+            "Medium": ("#F59E0B", "MEDIUM RISK — Proactive Engagement Recommended"),
+            "Low": ("#10B981", "LOW RISK — Healthy Account Profile"),
+        }
+        b_col, b_txt = banner_cfg[sim_tier]
+        st.markdown(
+            f'<div class="cs-banner" style="background:{b_col}1f; color:{b_col}; border:1px solid {b_col}66;">{b_txt}</div>',
+            unsafe_allow_html=True,
+        )
+
         m1, m2, m3 = st.columns(3)
         with m1:
             render_kpi("Health Score", f"{sim_health:.1f} / 100", health_band(sim_health), "#10B981")
@@ -1089,18 +1261,19 @@ elif page == "ROI Simulator":
         "Project 12-month financial returns, payback period, and sensitivity across intervention cost and retention success rates.",
     )
 
-    rc1, rc2, rc3, rc4 = st.columns(4)
-    with rc1:
+    top_roi_l, top_roi_r = st.columns((1, 1.35))
+    with top_roi_l:
+        st.markdown("#### Financial Model Parameters")
         tiers_roi = st.multiselect("Target Risk Tiers", RISK_ORDER, default=["High"], key="roi_tiers")
         default_arpu = float(active_df[active_df["risk_tier"].isin(tiers_roi or ["High"])]["MonthlyCharges"].mean())
-        arpu = st.number_input("ARPU ($ / month)", 10.0, 500.0, round(default_arpu, 2), 1.0)
-    with rc2:
-        gross_margin = st.slider("Gross Margin (%)", 20, 95, 70, 5)
-        horizon = st.slider("Horizon (Months)", 6, 24, 12, 1)
-    with rc3:
-        intervention_cost = st.number_input("Intervention Cost / Customer ($)", 5.0, 500.0, 45.0, 5.0)
-    with rc4:
-        success_rate = st.slider("Retention Success Rate (%)", 5, 80, 32, 1)
+        p1, p2 = st.columns(2)
+        with p1:
+            arpu = st.number_input("ARPU ($ / month)", 10.0, 500.0, round(default_arpu, 2), 1.0)
+            intervention_cost = st.number_input("Intervention Cost ($)", 5.0, 500.0, 45.0, 5.0)
+        with p2:
+            gross_margin = st.slider("Gross Margin (%)", 20, 95, 70, 5)
+            horizon = st.slider("Horizon (Months)", 6, 24, 12, 1)
+        success_rate = st.slider("Expected Retention Success Rate (%)", 5, 80, 32, 1)
 
     roi_res = simulate_roi(
         active_df,
@@ -1112,19 +1285,34 @@ elif page == "ROI Simulator":
         horizon_months=int(horizon),
     )
 
-    k1, k2, k3, k4, k5 = st.columns(5)
-    with k1:
-        render_kpi("Campaign Cost", f"${roi_res['total_cost']:,.0f}", f"{roi_res['targeted_customers']:,} targeted", "#F59E0B")
-    with k2:
-        render_kpi("Customers Saved", f"{roi_res['customers_saved']:,.1f}", f"of {roi_res['expected_churners']:,.0f} expected churn", "#6366F1")
-    with k3:
-        render_kpi("Protected Revenue", f"${roi_res['protected_revenue']:,.0f}", f"GP: ${roi_res['protected_gross_profit']:,.0f}", "#38BDF8")
-    with k4:
+    with top_roi_r:
+        st.markdown("#### Calculated Financial Impact")
         net_accent = "#10B981" if roi_res["net_benefit"] >= 0 else "#EF4444"
-        render_kpi("Net Benefit", f"${roi_res['net_benefit']:,.0f}", f"Break-even: {roi_res['break_even_success_rate_pct']:.1f}% SR", net_accent)
-    with k5:
+        roi_arrow = "↑" if roi_res["roi_pct"] >= 0 else "↓"
         pb = f"Month {roi_res['payback_month']}" if roi_res["payback_month"] else "> Horizon"
-        render_kpi("Projected ROI", f"{roi_res['roi_pct']:,.1f}%", f"Payback: {pb}", net_accent)
+        g1, g2, g3 = st.columns(3)
+        with g1:
+            render_kpi("Targeted Accounts", f"{roi_res['targeted_customers']:,}", f"{roi_res['expected_churners']:,.0f} expected churn", "#6366F1")
+        with g2:
+            render_kpi("Campaign Cost", f"${roi_res['total_cost']:,.0f}", f"${intervention_cost:.0f} / customer", "#F59E0B")
+        with g3:
+            render_kpi("Customers Saved", f"{roi_res['customers_saved']:,.1f}", f"{success_rate}% success rate", "#818CF8")
+        st.markdown('<div style="height:0.65rem;"></div>', unsafe_allow_html=True)
+        g4, g5, g6 = st.columns(3)
+        with g4:
+            render_kpi("Protected Revenue", f"${roi_res['protected_revenue']:,.0f}", f"GP: ${roi_res['protected_gross_profit']:,.0f}", "#38BDF8")
+        with g5:
+            render_kpi("Net Benefit", f"${roi_res['net_benefit']:,.0f}", f"Break-even: {roi_res['break_even_success_rate_pct']:.1f}% SR", net_accent)
+        with g6:
+            render_kpi(
+                "Net Retention ROI",
+                f"{roi_res['roi_pct']:,.1f}%",
+                accent=net_accent,
+                delta_pill=f"{roi_arrow} {roi_res['roi_pct']:+,.1f}%  •  Payback: {pb}",
+                delta_positive=roi_res["roi_pct"] >= 0,
+            )
+
+    st.divider()
 
     left_r, right_r = st.columns((1.2, 1))
     with left_r:
