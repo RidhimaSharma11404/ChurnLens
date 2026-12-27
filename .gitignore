@@ -5,9 +5,10 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 
-# Dataset (not tracked)
+# Extra local CSVs (keep telco_churn.csv tracked for live Streamlit Cloud parity)
 data/*.csv
 !data/.gitkeep
+!data/telco_churn.csv
 
 # Local caches / OS
 .DS_Store
