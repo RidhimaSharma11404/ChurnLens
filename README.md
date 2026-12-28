@@ -1,7 +1,7 @@
 # ChurnLens — Explainable Churn Intelligence Platform
 
 A production-grade customer churn prediction system with stacking ensemble ML, Optuna hyperparameter tuning, SHAP explainability, and a 7-page interactive Streamlit dashboard — trained on the real **IBM Telco Customer Churn** dataset (7,043 customers, 26.54% churn rate).
-
+ 
 ## 🚀 Live Demo
 
 👉 **[View Live Dashboard](https://churnlens-ridhima.streamlit.app/)**
